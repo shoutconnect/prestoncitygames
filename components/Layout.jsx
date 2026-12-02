@@ -15,13 +15,15 @@ export default function Layout({ children }) {
     router.pathname === "/privacy-policy" ||
     router.pathname === "/terms-and-conditions" ||
     router.pathname === "/cookie-policy";
+  // /home-2 renders its own 2026 navbar and footer
+  const isHome2 = router.pathname === "/home-2";
 
   return (
     <div className="bg-slate-900 ">
       <CookieConsent />
-      {!hideLayout && <Navbar />}
+      {!hideLayout && !isHome2 && <Navbar />}
       {children}
-      <Footer />
+      {!isHome2 && <Footer />}
     </div>
   );
 }
